@@ -68,3 +68,85 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+
+student = []
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return None
+    return round(a / b, 2)
+
+def modulus(a, b):
+    if b == 0:
+        return None
+    return a % b
+
+def exponentiate(a, b):
+    return a ** b
+
+def show_menu():
+    print("=============================")
+    print("       SIMPLE CALCULATOR")
+    print("=============================")
+    print(" 1. Addition")
+    print(" 2. Subtraction")
+    print(" 3. Multiplication")
+    print(" 4. Division")
+    print(" 5. Modulus")
+    print(" 6. Exponentiation")
+    print(" 7. Quit")
+
+def get_number(prompt):
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+def main():
+    while True:
+        show_menu()
+        choice = input("Select an operation (1-7): ")
+
+        if choice == "7":
+            print("Goodbye!")
+            break
+
+        if choice not in ["1", "2", "3", "4", "5", "6"]:
+            print("Invalid choice. Please select a number from 1 to 7.")
+            continue
+
+        num1 = get_number("Enter first number : ")
+        num2 = get_number("Enter second number: ")
+
+        if choice == "1":
+            print(f"Result: {num1} + {num2} = {add(num1, num2)}")
+        elif choice == "2":
+            print(f"Result: {num1} - {num2} = {subtract(num1, num2)}")
+        elif choice == "3":
+            print(f"Result: {num1} * {num2} = {multiply(num1, num2)}")
+        elif choice == "4":
+            result = divide(num1, num2)
+            if result is None:
+                print("Error: Cannot divide by zero.")
+            else:
+                print(f"Result: {num1} / {num2} = {result}")
+        elif choice == "5":
+            result = modulus(num1, num2)
+            if result is None:
+                print("Error: Cannot divide by zero.")
+            else:
+                print(f"Result: {num1} % {num2} = {result}")
+        elif choice == "6":
+            print(f"Result: {num1} ** {num2} = {exponentiate(num1, num2)}")
+
+main()
